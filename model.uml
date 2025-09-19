@@ -1,0 +1,73 @@
+classDiagram
+
+class Survivor {
+    <<abstraction>>
+  - String Name
+  - SurvivorAttributes Attributes
+  - List~Item~ Gear
+  - int MaxWeight // 10+(3 * attributes.strength)
+  - List~Skill~ Skills
+  + Survivor(name: String)
+  + Load(item: Item): void
+  + UnLoad(item: Item): void
+  + PerformAction(action: Action): void
+  + Display(): String
+}
+
+class CareGiver{
+    - String name
+}
+class Hero{
+    - String name
+}
+class Outlaw{
+    - String name
+}
+
+Survivor <|-- CareGiver : inherits
+Survivor <|-- Hero : inherits
+Survivor <|-- Outlaw : inherits
+
+class SurvivorAttributes {
+  - int strength
+  - int endurance
+  - int agility
+  - int courage
+  - int intelligence
+  - int leadership
+  - int trustworthiness
+  + getAttributes(...): value
+  + setAttributes(...): value
+}
+
+class Skill {
+  <<enumeration>>
+  FieldMedicine
+  PsychologicalSupport
+  Cooking
+  Marksman
+  HeavyWeapons
+  BluntWeapons
+  ImprovisedCombat
+  StealthCombat
+  Intimidation
+  TrapSetting
+}
+
+class Action{
+    - String name
+    - SurvivorAttributes weights
+    + executeAction(survivor : Survivor) : void
+}
+
+class Item{
+    - String name
+    - int weight
+    + getName():: String
+    + getWeight():: int
+}
+
+Survivor *-- "1" SurvivorAttributes : attributes
+Survivor o-- "0..*" Item : gear
+Survivor --> "0..*" Skill : skills
+Action --> "1" SurvivorAttributes : uses as weights
